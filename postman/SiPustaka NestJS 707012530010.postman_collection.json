@@ -1,0 +1,1558 @@
+{
+  "info": {
+    "name": "SiPustaka NestJS 707012530010",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token_budi",
+      "value": ""
+    },
+    {
+      "key": "token_andi",
+      "value": ""
+    },
+    {
+      "key": "book_id",
+      "value": ""
+    },
+    {
+      "key": "book_id_2",
+      "value": ""
+    },
+    {
+      "key": "book_id_3",
+      "value": ""
+    },
+    {
+      "key": "loan_id",
+      "value": ""
+    },
+    {
+      "key": "loan_id_2",
+      "value": ""
+    },
+    {
+      "key": "loan_id_3",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Budi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Budi Santoso\", \"email\": \"budi@mail.com\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Email Sama",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Budi Santoso\", \"email\": \"budi@mail.com\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Andi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Andi Pratama\", \"email\": \"andi@mail.com\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Budi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"budi@mail.com\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token_budi\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Andi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"andi@mail.com\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token_andi\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Password Salah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"budi@mail.com\", \"password\": \"salah123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profil Budi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/me",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout Budi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/logout",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profil Setelah Logout",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/me",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Buku",
+      "item": [
+        {
+          "name": "Tambah Buku Tanpa Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Basis Data",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "Fathansyah",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "Informatika",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2018",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "src": "D:\\\\XAMPP\\\\htdocs\\\\PABW\\\\sipustaka_nest_nim\\\\uploads\\\\covers\\\\basis-data.png",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tambah Buku",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Basis Data",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "Fathansyah",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "Informatika",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2018",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "src": "D:\\\\XAMPP\\\\htdocs\\\\PABW\\\\sipustaka_nest_nim\\\\uploads\\\\covers\\\\basis-data.png",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status ok\", () => pm.response.to.be.success);",
+                  "pm.collectionVariables.set(\"book_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tambah Buku Kedua",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Pemrograman Web",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "Abdul Kadir",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "Andi Publisher",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2019",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "src": "D:\\\\XAMPP\\\\htdocs\\\\PABW\\\\sipustaka_nest_nim\\\\uploads\\\\covers\\\\pemrograman-web.png",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status ok\", () => pm.response.to.be.success);",
+                  "pm.collectionVariables.set(\"book_id_2\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tambah Buku Ketiga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Algoritma dan Pemrograman",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "Rinaldi Munir",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "Informatika",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2016",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "src": "D:\\\\XAMPP\\\\htdocs\\\\PABW\\\\sipustaka_nest_nim\\\\uploads\\\\covers\\\\algoritma.png",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status ok\", () => pm.response.to.be.success);",
+                  "pm.collectionVariables.set(\"book_id_3\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Daftar Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detail Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{book_id}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books",
+                "{{book_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buka Sampul",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{book_id}}/cover",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books",
+                "{{book_id}}",
+                "cover"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buku Tidak Ada",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books/9999",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books",
+                "9999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah Buku",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{book_id}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books",
+                "{{book_id}}"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Basis Data Edisi 2",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "Fathansyah",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "Informatika",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2019",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "4",
+                  "type": "text"
+                },
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "src": "D:\\\\XAMPP\\\\htdocs\\\\PABW\\\\sipustaka_nest_nim\\\\uploads\\\\covers\\\\basis-data-2.png",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hapus Sampul",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{book_id_2}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books",
+                "{{book_id_2}}"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Pemrograman Web",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "Abdul Kadir",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "Andi Publisher",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2019",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "remove_cover",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validasi Buku 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "abc",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "abc",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tipe Sampul 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Buku Salah",
+                  "type": "text"
+                },
+                {
+                  "key": "penulis",
+                  "value": "A",
+                  "type": "text"
+                },
+                {
+                  "key": "penerbit",
+                  "value": "B",
+                  "type": "text"
+                },
+                {
+                  "key": "tahun_terbit",
+                  "value": "2020",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "cover",
+                  "src": "D:\\\\XAMPP\\\\htdocs\\\\PABW\\\\sipustaka_nest_nim\\\\uploads\\\\covers\\\\test.txt",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hapus Buku",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/books/{{book_id_3}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "books",
+                "{{book_id_3}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Peminjaman",
+      "item": [
+        {
+          "name": "Tambah Peminjaman",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"book_id\": 1, \"tanggal_pinjam\": \"2026-12-14\", \"tanggal_kembali\": \"2026-12-21\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status ok\", () => pm.response.to.be.success);",
+                  "pm.collectionVariables.set(\"loan_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tambah Peminjaman Kedua",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"book_id\": 2, \"tanggal_pinjam\": \"2026-11-20\", \"tanggal_kembali\": \"2026-11-27\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status ok\", () => pm.response.to.be.success);",
+                  "pm.collectionVariables.set(\"loan_id_2\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Peminjaman Saya",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detail Peminjaman",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans/{{loan_id}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans",
+                "{{loan_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah Status Peminjaman",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans/{{loan_id_2}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans",
+                "{{loan_id_2}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"Dikembalikan\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Peminjaman Andi 403",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_andi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans/{{loan_id}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans",
+                "{{loan_id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validasi Peminjaman 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"book_id\": 9999, \"tanggal_pinjam\": \"2026-12-14\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tambah Peminjaman Ketiga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"book_id\": 3, \"tanggal_pinjam\": \"2026-12-14\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status ok\", () => pm.response.to.be.success);",
+                  "pm.collectionVariables.set(\"loan_id_3\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hapus Peminjaman",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_budi}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/loans/{{loan_id_3}}",
+              "host": [
+                "http://localhost:3000/api"
+              ],
+              "path": [
+                "loans",
+                "{{loan_id_3}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
